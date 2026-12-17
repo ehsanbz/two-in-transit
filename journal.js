@@ -10,7 +10,7 @@ const best = years.reduce((a,b)=>count(a)>count(b)?a:b);
 $('numbers').innerHTML = [[trips.length,'Trips together'],[countries(trips).length,'Countries'],[places(trips).length,'Distinct stops'],[percent(trips.length,total),'Of all '+total+' trips']].map(([n,s])=>`<div><strong>${n}</strong>${s}</div>`).join('');
 $('peak').textContent = 'Our busiest year was '+best+', with '+count(best)+' trips together. Across six years, we took '+trips.length+' trips together and '+(total-trips.length)+' apart.';
 let oldest=false,place='';
-function clear(){
+function clear(){ subset=null;
   $('year').value=''; $('country').value=''; place='';
 }
 function jump(){
@@ -36,21 +36,20 @@ const longest=trips.reduce((a,b)=>a[3].length>b[3].length?a:b);
 $('route').textContent='We visited '+repeats.length+' places more than once. Our trip with the most stops was the '+longest[2]+' in '+longest[0]+', with '+longest[3].length+' stops.';
 function render(){
   const y=$('year').value,c=$('country').value;
-  const rows=trips.filter(t=>(!y||String(t[0])===y)&&(!c||countries([t]).includes(c))&&(!place||places([t]).includes(place)));
+  const rows=trips.filter(t=>(!subset||subset.has(t))&&(!y||String(t[0])===y)&&(!c||countries([t]).includes(c))&&(!place||places([t]).includes(place)));
   if(oldest) rows.reverse();
-  $('clear').hidden=!(y||c||place);
+  $('clear').hidden=!(y||c||place||subset); showMap(rows);
   $('status').textContent=(place?place+' · ':'')+rows.length+' of '+trips.length+' trips · '+places(rows).length+' distinct stops · ≈ approximate month';
   let prev;
   $('entries').innerHTML=rows.map(t=>{
     const [year,date,title,stops]=t;
-    const heading=year===prev?'':'<h3>'+year+'</h3>';
+    const heading=year===prev?'':'<h3 style="--year:'+palette[year]+'">'+year+'</h3>';
     prev=year;
     const detail=stops.length>2?'<span>'+places([t]).join(' · ')+'</span>':'';
-    return `${heading}<article><time>${date} ${year}</time><div><b>${title}</b>${detail}</div><aside>${countries([t]).join(' & ')}</aside></article>`;
+    return `${heading}<article><time>${date} ${year}</time><div><button data-trip="${trips.indexOf(t)}" aria-label="Show ${title}, ${year} on map">${title}</button>${detail}</div><aside>${countries([t]).join(' & ')}</aside></article>`;
   }).join('')||'<p>No trips match this combination.</p>';
 }
-$('country').onchange=$('year').onchange=()=>{place='';render()};
+$('country').onchange=$('year').onchange=()=>{subset=null;place='';render()};
 $('order').onclick=()=>{oldest=!oldest;$('order').textContent=oldest?'Oldest first ↑':'Newest first ↓';render()};
 $('clear').onclick=()=>{clear();render()};
-render();
 

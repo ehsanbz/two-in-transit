@@ -36,3 +36,26 @@ article aside{text-align:right}article span{display:block;margin-top:4px}
 footer{border-top:1px solid var(--line);border-bottom:0}
 @media(max-width:760px){.hero,#years{grid-template-columns:1fr;gap:36px;padding:36px 0}figure{max-width:460px;justify-self:center}h1{font-size:clamp(42px,11vw,70px)}header>a{font-size:19px}nav,header{gap:12px}#numbers{grid-template-columns:1fr 1fr;row-gap:24px}#numbers div:nth-child(3){border:0}.notes{padding:22px}article{grid-template-columns:1fr auto}article div{grid-column:1/-1;grid-row:2}article aside{grid-row:1;grid-column:2}article time{font-size:14px}.filters>*{max-width:100%;flex:auto}}
 
+
+#atlas{padding:48px 0 25px;border-bottom:1px solid var(--line)}
+.map-head,#legend,#legend button{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.map-head{justify-content:space-between;margin:10px 0}
+.map-head h2{margin:0}
+#legend{margin:20px 0 14px;gap:8px}
+#legend button,#world{font-size:14px;padding:8px 13px;border-radius:22px}
+#legend button:before,#entries h3:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--year)}
+#entries h3:before{margin:0 12px 4px 0}
+#legend span{font-size:12px;opacity:.8}
+#legend button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#map{isolation:isolate;width:100%;height:clamp(360px,46vw,535px);background:#d2e6e2;border-radius:12px;border:1px solid var(--line);font-family:inherit}
+#map .pin{display:grid;place-items:center;border:2px solid #fffdf6;border-radius:50%;box-shadow:0 1px 5px #163f4055}
+.pin span{background:#fffdf6;border-radius:50%;color:var(--ink);width:22px;text-align:center;font:700 12px/22px system-ui}
+#map .pin:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#map .leaflet-tooltip{max-width:min(220px,55vw);white-space:normal;color:var(--ink);font:13px/1.4 system-ui}
+#selection{font-size:15px;max-width:100%}
+#open-list{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#entries button{display:block;font:normal 23px Georgia;text-align:left;border:none;padding:0}
+#entries button:hover{text-decoration:underline;background:none}
+#entries button:after{content:" ↗";font:14px system-ui;color:var(--muted)}
+@media(max-width:600px){header{flex-wrap:wrap}#legend{display:grid;grid-template-columns:repeat(3,1fr)}#legend button{justify-content:center;gap:6px;padding:9px 3px}#map{height:390px}.map-head h2{font-size:28px}#world{padding:7px 10px}}
+
