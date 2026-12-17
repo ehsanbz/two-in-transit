@@ -1,4 +1,3 @@
-const totals = {2021:5,2022:6,2023:8,2024:13,2025:8,2026:8};
 const trips = [
 [2026,"Nov","Bremen via Hamburg",[["Hamburg","Germany"],["Bremen","Germany"]]],
 [2026,"Nov","Yucatán Peninsula",[["Cancún","Mexico"],["Holbox","Mexico"],["Valladolid","Mexico"],["Mérida","Mexico"],["Bacalar","Mexico"],["Playa del Carmen","Mexico"]]],

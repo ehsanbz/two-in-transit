@@ -19,7 +19,7 @@ strong{display:block;font:normal clamp(40px,4.5vw,60px) Georgia;color:var(--ink)
 #years{align-items:start;border-bottom:1px solid var(--line)}
 button,select{font:inherit;color:inherit;background:transparent;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
 button:hover,select:hover{background:#e8ede3}
-#bars button{width:100%;display:grid;grid-template-columns:44px 1fr 55px 43px;align-items:center;gap:10px;font-size:14px;text-align:right;padding:8px 4px;border:none;font-variant-numeric:tabular-nums}
+#bars button{width:100%;display:grid;grid-template-columns:44px 1fr 62px;align-items:center;gap:10px;font-size:14px;text-align:right;padding:8px 4px;border:none;font-variant-numeric:tabular-nums}
 #bars span{height:10px;background:#e5dfd1;border-radius:10px}
 #bars b{display:block;height:100%;border-radius:10px;background:#387873}
 #bars .best{background:var(--rose)}

@@ -2,13 +2,11 @@ const $ = id => document.getElementById(id);
 const unique = xs => [...new Set(xs)];
 const countries = rows => unique(rows.flatMap(t => t[3].map(p=>p[1]))).sort();
 const places = rows => unique(rows.flatMap(t=>t[3].map(p=>p[0])));
-const total = Object.values(totals).reduce((a,b)=>a+b,0);
-const percent = (n,d) => Math.round(n*100/d)+'%';
-const years = Object.keys(totals).reverse();
+const years = unique(trips.map(t=>String(t[0]))).sort((a,b)=>b-a);
 const count = y => trips.filter(t=>String(t[0])===y).length;
 const best = years.reduce((a,b)=>count(a)>count(b)?a:b);
-$('numbers').innerHTML = [[trips.length,'Trips together'],[countries(trips).length,'Countries'],[places(trips).length,'Distinct stops'],[percent(trips.length,total),'Of all '+total+' trips']].map(([n,s])=>`<div><strong>${n}</strong>${s}</div>`).join('');
-$('peak').textContent = 'Our busiest year was '+best+', with '+count(best)+' trips together. Across six years, we took '+trips.length+' trips together and '+(total-trips.length)+' apart.';
+$('numbers').innerHTML = [[trips.length,'Trips together'],[countries(trips).length,'Countries'],[places(trips).length,'Distinct stops'],[trips.filter(t=>t[3].length>1).length,'Multi-stop trips']].map(([n,s])=>`<div><strong>${n}</strong>${s}</div>`).join('');
+$('peak').textContent = 'Our busiest year was '+best+', with '+count(best)+' trips together.';
 let oldest=false,place='',selected=null,listed=[];
 function clear(){ selected=null; subset=null;
   $('year').value=''; $('country').value=''; place='';
@@ -18,9 +16,11 @@ function jump(){
 }
 for(const y of years){
   $('year').add(new Option(y,y));
-  const n=count(y), d=totals[y], button=document.createElement('button');
-  button.innerHTML=`${y}<span style="width:${100*d/Math.max(...Object.values(totals))}%"><b class="${y===best?'best':''}" style="width:${n*100/d}%"></b></span>${n} / ${d}<em>${percent(n,d)}</em>`;
-  button.setAttribute('aria-label',y+' • '+n+' together, '+(d-n)+' apart, '+percent(n,d)+' together');
+  const n=count(y), button=document.createElement('button');
+  const label=n+(n===1?' trip':' trips');
+  button.innerHTML=y+'<span><b style="width:'+100*n/count(best)+'%"></b></span>'+label;
+  button.querySelector('b').classList.toggle('best',y===best);
+  button.setAttribute('aria-label',y+' · '+label+' together');
   button.onclick=()=>{clear(); $('year').value=y; jump()};
   $('bars').append(button);
 }
