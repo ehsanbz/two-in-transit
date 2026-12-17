@@ -2,31 +2,30 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two in Transit · Our travel journal</title>
-<meta name="description" content="Six years of shared journeys, from Istanbul to Bremen.">
+<meta name="description" content="Our travels together since Istanbul in 2021, with more trips ahead.">
 <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css">
 <script defer src="trips.js"></script><script defer src="vendor/leaflet.js"></script><script defer src="vendor/topo.js"></script><script defer src="vendor/world.js"></script><script defer src="places.js"></script><script defer src="journal.js"></script><script defer src="map.js"></script></head>
 <body><header><a href="#top"><i>♡</i> Two in Transit</a><nav><a href="#atlas">Map</a><a href="#years">By year</a><a href="#journal">Journal</a></nav></header>
 <main id="top">
-<section class="hero"><div><small>Our travel journal &nbsp; / &nbsp; 2021–2026</small>
+<section class="hero"><div><small>Our travel journal &nbsp; / &nbsp; Since 2021</small>
 <h1>Places we’ve<br>been <em>together.</em></h1>
-<p>Our first trip took us to Istanbul in March 2021. Five years later, we stopped in Hamburg on our way to Bremen.</p>
+<p>Our first trip took us to Istanbul in March 2021. On our latest trip, we stopped in Hamburg on the way to Bremen. We’re already planning where to go next.</p>
 <a class="cta" href="#journal">Explore our trips &nbsp; ↓</a></div>
 <figure><img src="istanbul.svg" alt="Illustration of a ferry crossing the Bosphorus under a peach sunset"><figcaption>Istanbul &nbsp;·&nbsp; March 2021</figcaption></figure></section>
 <section id="numbers" aria-label="Travel totals"></section>
 <section id="atlas" aria-labelledby="map-heading">
 <small>Our atlas</small>
-<div class="map-head"><h2 id="map-heading">Where we’ve been</h2><button id="world">All trips ↺</button></div>
+<div class="map-head"><h2 id="map-heading">Map &amp; travel journal</h2><button id="world">All trips ↺</button></div>
 <div id="legend" aria-label="Filter by year"></div>
-<div id="map" role="region" aria-label="Interactive map of shared trips"></div>
-<div class="map-head"><div id="selection" aria-live="polite"></div><a id="open-list" href="#journal">View in journal ↓</a></div>
-<p class="note">Select a marker to explore nearby trips. Numbers count trips at each location. A multicolored ring shows visits in different years.</p>
+<div id="journal"><div class="map-panel"><div id="map" role="region" aria-label="Interactive map of shared trips"></div>
+<div id="selection" aria-live="polite"></div></div>
+<section class="trip-panel" aria-label="Travel journal"><div class="filters"><select hidden id="year" aria-label="Year"><option value="">All years</option></select><select id="country" aria-label="Country"><option value="">All countries</option></select><button id="order">Newest first ↓</button><button id="clear" hidden>Clear</button></div>
+<p class="note" id="status" aria-live="polite"></p><div id="entries"></div></section></div>
+<p class="note">Select a trip to see its stops, or a marker to find nearby trips. Multicolored rings show repeat visits across years. ≈ marks an approximate month.</p>
 </section>
 <section id="years"><div><small>Year by year</small><h2>Time on the road</h2>
 <p id="peak"></p>
 <div id="bars"></div><p class="note">Each bar shows trips together out of all trips that year. Select a year to open its entries.</p></div>
 <div class="notes"><small>From the journal</small><h2>Places we returned to</h2><div id="returns"></div><p id="route"></p></div></section>
-<section id="journal"><small>Our itinerary</small><h2>Travel journal</h2>
-<div class="filters"><select id="year" aria-label="Year"><option value="">All years</option></select><select id="country" aria-label="Country"><option value="">All countries</option></select><button id="order">Newest first ↓</button><button id="clear" hidden>Clear filters</button></div>
-<p class="note" id="status" aria-live="polite"></p><div id="entries"></div></section>
-</main><footer>Two in Transit &nbsp; ♡ &nbsp; <a href="#top">Back to top ↑</a></footer></body></html>
 
+</main><footer>Two in Transit &nbsp; ♡ &nbsp; <a href="#top">Back to top ↑</a></footer></body></html>

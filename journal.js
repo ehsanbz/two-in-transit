@@ -9,12 +9,12 @@ const count = y => trips.filter(t=>String(t[0])===y).length;
 const best = years.reduce((a,b)=>count(a)>count(b)?a:b);
 $('numbers').innerHTML = [[trips.length,'Trips together'],[countries(trips).length,'Countries'],[places(trips).length,'Distinct stops'],[percent(trips.length,total),'Of all '+total+' trips']].map(([n,s])=>`<div><strong>${n}</strong>${s}</div>`).join('');
 $('peak').textContent = 'Our busiest year was '+best+', with '+count(best)+' trips together. Across six years, we took '+trips.length+' trips together and '+(total-trips.length)+' apart.';
-let oldest=false,place='';
-function clear(){ subset=null;
+let oldest=false,place='',selected=null,listed=[];
+function clear(){ selected=null; subset=null;
   $('year').value=''; $('country').value=''; place='';
 }
 function jump(){
-  render(); location.hash='journal'; $('journal').scrollIntoView();
+  render(); location.hash='journal'; $('atlas').scrollIntoView();
 }
 for(const y of years){
   $('year').add(new Option(y,y));
@@ -28,7 +28,7 @@ for(const c of countries(trips)) $('country').add(new Option(c,c));
 const repeats=places(trips).map(p=>[p,trips.filter(t=>places([t]).includes(p)).length]).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
 for(const [p,n] of repeats.filter(x=>x[1]>=3)){
   const a=document.createElement('a');
-  a.href='#journal'; a.innerHTML=p+'<span>'+n+' trips ↗</span>';
+  a.href='#atlas'; a.innerHTML=p+'<span>'+n+' trips ↗</span>';
   a.onclick=()=>{clear();place=p;render()};
   $('returns').append(a);
 }
@@ -38,18 +38,22 @@ function render(){
   const y=$('year').value,c=$('country').value;
   const rows=trips.filter(t=>(!subset||subset.has(t))&&(!y||String(t[0])===y)&&(!c||countries([t]).includes(c))&&(!place||places([t]).includes(place)));
   if(oldest) rows.reverse();
-  $('clear').hidden=!(y||c||place||subset); showMap(rows);
-  $('status').textContent=(place?place+' · ':'')+rows.length+' of '+trips.length+' trips · '+places(rows).length+' distinct stops · ≈ approximate month';
+  listed=rows;
+  if(!rows.includes(selected)) selected=null;
+  $('clear').hidden=!(y||c||place||subset);
+  showMap(selected?[selected]:rows);
+  $('status').textContent=(place?place+' · ':'')+rows.length+' of '+trips.length+' trips · '+places(rows).length+' stops';
   let prev;
   $('entries').innerHTML=rows.map(t=>{
     const [year,date,title,stops]=t;
     const heading=year===prev?'':'<h3 style="--year:'+palette[year]+'">'+year+'</h3>';
     prev=year;
-    const detail=stops.length>2?'<span>'+places([t]).join(' · ')+'</span>':'';
-    return `${heading}<article><time>${date} ${year}</time><div><button data-trip="${trips.indexOf(t)}" aria-label="Show ${title}, ${year} on map">${title}</button>${detail}</div><aside>${countries([t]).join(' & ')}</aside></article>`;
+    const detail=stops.length>2?'<span class="detail">'+places([t]).join(' · ')+'</span>':'';
+    return `${heading}<article><button data-trip="${trips.indexOf(t)}" style="--year:${palette[year]}" aria-pressed="${selected===t}"><b>${title}</b><span>${date} ${year} · ${countries([t]).join(' & ')}</span>${detail}</button></article>`;
   }).join('')||'<p>No trips match this combination.</p>';
+  $('entries').scrollTop=0;
+  if(selected) revealSelection();
 }
-$('country').onchange=$('year').onchange=()=>{subset=null;place='';render()};
+$('country').onchange=$('year').onchange=()=>{selected=null;subset=null;place='';render()};
 $('order').onclick=()=>{oldest=!oldest;$('order').textContent=oldest?'Oldest first ↑':'Newest first ↓';render()};
 $('clear').onclick=()=>{clear();render()};
-

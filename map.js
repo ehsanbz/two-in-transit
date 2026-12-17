@@ -50,6 +50,11 @@ function draw(){
     marker.getElement().setAttribute('aria-label',label);
     marker.bindTooltip(label,{direction:'top',offset:[0,-10],permanent:shown.length===1&&groups.length<=2});
     marker.on('click',()=>{
+      if(selected) return;
+      if(rows.size===1){
+        selectTrip([...rows][0]);
+        return;
+      }
       subset=rows;
       render();
       if(names.size>1 && rows.size>1) map.fitBounds([...names].map(n=>coordinates[n]),{padding:[34,65],maxZoom:9,animate:false});
@@ -82,14 +87,26 @@ for(const y of years){
   $('legend').append(chip);
 }
 $('world').onclick=()=>{clear();render()};
+function revealSelection(){
+  const list=$('entries');
+  const current=list.querySelector('[aria-pressed="true"]');
+  if(!current)return;
+  const rect=current.getBoundingClientRect(), box=list.getBoundingClientRect();
+  if(rect.top<box.top||rect.bottom>box.bottom)
+    list.scrollTop+=rect.top-box.top-(box.height-rect.height)/2;
+}
+function selectTrip(trip){
+  selected=selected===trip?null:trip;
+  for(const button of $('entries').querySelectorAll('[data-trip]')){
+    button.setAttribute('aria-pressed',String(trips[button.dataset.trip]===selected));
+  }
+  showMap(selected?[selected]:listed);
+  revealSelection();
+  const panel=$('journal').getBoundingClientRect();
+  if(panel.top<0||panel.bottom>innerHeight) $('journal').scrollIntoView({block:'center'});
+}
 $('entries').onclick=e=>{
   const button=e.target.closest('button[data-trip]');
-  if(!button)return;
-  clear();
-  subset=new Set([trips[Number(button.dataset.trip)]]);
-  render();
-  location.hash='atlas';
-  $('atlas').scrollIntoView();
+  if(button) selectTrip(trips[button.dataset.trip]);
 };
 render();
-

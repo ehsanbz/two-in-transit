@@ -28,13 +28,13 @@ button:hover,select:hover{background:#e8ede3}
 #returns a{display:flex;justify-content:space-between;border-bottom:1px solid #dbcebb;padding:10px 0}
 #returns span{color:var(--rose);font-size:14px}
 #route{margin-bottom:0;font:italic 19px/1.5 Georgia}
-#journal{padding:48px 0}.filters{gap:10px;flex-wrap:wrap;font-size:14px}
+.filters{gap:10px;flex-wrap:wrap;font-size:14px}
 h3{font-size:32px;color:var(--rose);margin-top:32px}
-article{display:grid;grid-template-columns:22% 1fr 23%;gap:8px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
-article b{font:normal 23px Georgia}article span,article aside{color:var(--muted);font-size:14px}
-article aside{text-align:right}article span{display:block;margin-top:4px}
+
+
+
 footer{border-top:1px solid var(--line);border-bottom:0}
-@media(max-width:760px){.hero,#years{grid-template-columns:1fr;gap:36px;padding:36px 0}figure{max-width:460px;justify-self:center}h1{font-size:clamp(42px,11vw,70px)}header>a{font-size:19px}nav,header{gap:12px}#numbers{grid-template-columns:1fr 1fr;row-gap:24px}#numbers div:nth-child(3){border:0}.notes{padding:22px}article{grid-template-columns:1fr auto}article div{grid-column:1/-1;grid-row:2}article aside{grid-row:1;grid-column:2}article time{font-size:14px}.filters>*{max-width:100%;flex:auto}}
+@media(max-width:760px){.hero,#years{grid-template-columns:1fr;gap:36px;padding:36px 0}figure{max-width:460px;justify-self:center}h1{font-size:clamp(42px,11vw,70px)}header>a{font-size:19px}nav,header{gap:12px}#numbers{grid-template-columns:1fr 1fr;row-gap:24px}#numbers div:nth-child(3){border:0}.notes{padding:22px}}
 
 
 #atlas{padding:48px 0 25px;border-bottom:1px solid var(--line)}
@@ -53,9 +53,36 @@ footer{border-top:1px solid var(--line);border-bottom:0}
 #map .pin:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #map .leaflet-tooltip{max-width:min(220px,55vw);white-space:normal;color:var(--ink);font:13px/1.4 system-ui}
 #selection{font-size:15px;max-width:100%}
-#open-list{font-size:14px;text-decoration:underline;text-underline-offset:4px}
-#entries button{display:block;font:normal 23px Georgia;text-align:left;border:none;padding:0}
-#entries button:hover{text-decoration:underline;background:none}
-#entries button:after{content:" ↗";font:14px system-ui;color:var(--muted)}
+
+
+
+
 @media(max-width:600px){header{flex-wrap:wrap}#legend{display:grid;grid-template-columns:repeat(3,1fr)}#legend button{justify-content:center;gap:6px;padding:9px 3px}#map{height:390px}.map-head h2{font-size:28px}#world{padding:7px 10px}}
+#journal{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(310px,1fr);gap:22px;height:clamp(410px,67dvh,670px);scroll-margin-top:12px}
+.map-panel,.trip-panel{min-width:0;min-height:0;display:flex;flex-direction:column}
+#journal #map{height:auto;flex:1;min-height:0}
+#selection{margin-top:8px;font-size:14px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+.filters select,.filters button{min-width:0;font:13px system-ui;padding:9px 7px}
+.filters #clear{color:var(--rose)}
+#status{margin:8px 0}
+#entries{min-height:0;overflow-y:auto;scrollbar-color:#b4c6bc transparent;scrollbar-width:thin;padding-right:6px}
+#entries h3{margin:18px 0 6px;font-size:22px;color:var(--ink);letter-spacing:0}
+#entries h3:first-child{margin-top:0}
+#entries h3:before{width:9px;height:9px;margin:0 8px 2px 3px}
+#entries button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-left:4px solid transparent;border-radius:6px}
+#entries button:focus-visible{outline-offset:-2px}
+#entries button[aria-pressed=true]{border-color:var(--year);background:color-mix(in srgb,var(--year) 11%,#fcf9f0)}
+#entries b{font:normal 20px/1.2 Georgia}
+#entries span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+#entries .detail{display:none}
+#entries [aria-pressed=true] .detail{display:block}
+@media(max-width:760px){
+ #journal{height:88dvh;min-height:410px;grid-template-columns:100%;grid-template-rows:48% minmax(0,1fr);gap:10px}
+ #selection{font-size:13px;margin-top:4px}
+ #status{margin:4px 0}
+ #entries button{padding:7px 10px}
+ #entries b{font-size:18px}
+ #entries h3{font-size:19px}
+}
 
