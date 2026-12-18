@@ -96,4 +96,9 @@ footer{border-top:1px solid var(--line);border-bottom:0}
 #by-country details{border-top:1px solid var(--line);padding:12px 0}
 #by-country summary{cursor:pointer}
 #by-country strong{float:right;font:italic 20px Georgia;color:var(--rose)}
-#by-country a{display:inline-block;padding:6px 12px 4px 0;color:var(--muted);font-size:14px}
+#by-country a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:baseline;width:100%;text-align:left;padding:11px 0;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+#by-country a:hover{color:var(--rose)}
+#by-country a .visit-count{font-size:13px;font-weight:600;color:var(--rose);white-space:nowrap}
+#by-country a .visit-years{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;color:#496461;font-size:13px;font-variant-numeric:tabular-nums}
+#by-country a .visit-years span{white-space:nowrap}
+#expand-places{font-size:14px;color:var(--rose);margin:0 0 12px;padding:8px 0;text-decoration:underline;text-underline-offset:3px;border:0}

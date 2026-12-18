@@ -45,6 +45,36 @@ for(const [p,n] of repeats.filter(x=>x[1]>=3)){
 }
 const longest=trips.reduce((a,b)=>a[3].length>b[3].length?a:b);
 $('route').textContent='We visited '+repeats.length+' places more than once. Our trip with the most stops was the '+longest[2]+' in '+longest[0]+', with '+longest[3].length+' stops.';
+function visitHistory(control,name,rows){
+  const years=new Map();
+  for(const [year] of rows) years.set(year,(years.get(year)||0)+1);
+  const title=document.createElement('span');
+  title.textContent=name+' ↗';
+  const total=document.createElement('span');
+  total.className='visit-count';
+  total.textContent=rows.length+(rows.length===1?' visit':' visits');
+  const dates=document.createElement('span');
+  dates.className='visit-years';
+  for(const [year,n] of [...years].sort((a,b)=>a[0]-b[0])){
+    const yearLabel=document.createElement('span');
+    yearLabel.textContent=(year||'Undated')+(n>1?' ×'+n:'');
+    dates.append(yearLabel);
+  }
+  control.append(title,total,dates);
+}
+function setupDirectory(container){
+  const toggle=document.getElementById('expand-places');
+  const groups=[...container.querySelectorAll('details')];
+  toggle.hidden=!groups.length;
+  const sync=()=>toggle.textContent=groups.every(g=>g.open)?'Collapse all countries':'Expand all countries';
+  for(const group of groups) group.ontoggle=sync;
+  toggle.onclick=()=>{
+    const expand=groups.some(g=>!g.open);
+    for(const group of groups) group.open=expand;
+    sync();
+  };
+  sync();
+}
 const directory=countries(trips).map(country=>{
   const names=unique(trips.flatMap(t=>t[3].filter(p=>p[1]===country).map(p=>p[0]))).sort((a,b)=>a.localeCompare(b));
   return {country,names};
@@ -56,12 +86,13 @@ for(const {country,names} of directory){
   for(const name of names){
     const link=document.createElement('a');
     link.href='#atlas';
-    link.textContent=name+' ↗';
+    visitHistory(link,name,trips.filter(t=>t[3].some(([p,c])=>p===name&&c===country)));
     link.onclick=()=>{clear();place=name;render()};
     card.append(link);
   }
   $('by-country').append(card);
 }
+setupDirectory($('by-country'));
 function render(){
   const y=$('year').value,c=$('country').value;
   const rows=trips.filter(t=>(!subset||subset.has(t))&&(!y||String(t[0])===y)&&(!c||countries([t]).includes(c))&&(!place||places([t]).includes(place)));

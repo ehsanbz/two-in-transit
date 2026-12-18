@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two in Transit · Our travel journal</title>
 <meta name="description" content="Our travels together since Istanbul in 2021, with more trips ahead.">
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css">
-<script defer src="trips.js"></script><script defer src="vendor/leaflet.js"></script><script defer src="vendor/topo.js"></script><script defer src="vendor/world.js"></script><script defer src="places.js"></script><script defer src="journal.js"></script><script defer src="map.js"></script></head>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=2">
+<script defer src="trips.js"></script><script defer src="vendor/leaflet.js"></script><script defer src="vendor/topo.js"></script><script defer src="vendor/world.js"></script><script defer src="places.js"></script><script defer src="journal.js?v=2"></script><script defer src="map.js"></script></head>
 <body><header><a href="#top"><i>♡</i> Two in Transit</a><nav><a href="#atlas">Map</a><a href="#years">By year</a><a href="#journal">Journal</a></nav></header>
 <main id="top">
 <section class="hero"><div><small>Our travel journal &nbsp; / &nbsp; Since 2021</small>
@@ -29,6 +29,6 @@
 <div class="notes"><small>From the journal</small><h2>Places we returned to</h2><div id="returns"></div><p id="route"></p></div></section>
 
 <section id="directory"><small>By country</small><h2>Unique destinations</h2>
-<p id="breakdown"></p><div id="by-country"></div>
-<p class="note">Each recorded place counts once overall and once in each year we visited it. Select a country to see its destinations and choose a place to find its trips.</p></section>
+<p id="breakdown"></p><p class="note">Each shared trip counts as one visit per destination. A year marked ×2 means two visits that year. Select a destination to see our trips.</p><button id="expand-places" type="button">Expand all countries</button><div id="by-country"></div>
+</section>
 </main><footer>Two in Transit &nbsp; ♡ &nbsp; <a href="#top">Back to top ↑</a></footer></body></html>
