@@ -1,6 +1,12 @@
 const coordinates = {
- "Wuppertal": [51.26, 7.15],
- "Münster": [51.96, 7.63],
+ "Wuppertal": [
+  51.26,
+  7.15
+ ],
+ "Münster": [
+  51.96,
+  7.63
+ ],
  "Hamburg": [
   53.55,
   9.99
@@ -161,8 +167,40 @@ const coordinates = {
   50.94,
   6.96
  ],
- "Mallorca": [
-  39.62,
-  2.98
+ "Hanover": [
+  52.38,
+  9.73
+ ],
+ "IJsselstein": [
+  52.02,
+  5.04
+ ],
+ "Pico de las Nieves": [
+  27.96,
+  -15.57
+ ],
+ "Fataga": [
+  27.89,
+  -15.56
+ ],
+ "Palma": [
+  39.57,
+  2.65
+ ],
+ "Peguera": [
+  39.54,
+  2.45
+ ],
+ "Valldemossa": [
+  39.71,
+  2.62
+ ],
+ "Gersthofen": [
+  48.42,
+  10.88
+ ],
+ "Pegnitz": [
+  49.76,
+  11.54
  ]
 };
