@@ -16,7 +16,7 @@ const trips = [
 [2024,"Sep","Istanbul",[["Istanbul","Turkey"]]],
 [2024,"Aug","Bremen",[["Bremen","Germany"]]],
 [2024,"Jun","Reggio Calabria",[["Reggio Calabria","Italy"]]],
-[2024,"May–Jun","Düsseldorf",[["Düsseldorf","Germany"]]],
+[2024,"May–Jun","Düsseldorf, Wuppertal & Münster",[["Düsseldorf","Germany"],["Wuppertal","Germany"],["Münster","Germany"]]],
 [2024,"Mar","Hamburg",[["Hamburg","Germany"]]],
 [2024,"Mar ≈","Three Dutch cities",[["Rotterdam","Netherlands"],["Utrecht","Netherlands"],["Amsterdam","Netherlands"]]],
 [2024,"Mar","Gran Canaria",[["Las Palmas","Spain"],["Roque Nublo","Spain"],["Tejeda","Spain"]]],

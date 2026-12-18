@@ -1,4 +1,6 @@
 const coordinates = {
+ "Wuppertal": [51.26, 7.15],
+ "Münster": [51.96, 7.63],
  "Hamburg": [
   53.55,
   9.99

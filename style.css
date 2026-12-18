@@ -86,3 +86,14 @@ footer{border-top:1px solid var(--line);border-bottom:0}
  #entries h3{font-size:19px}
 }
 
+
+#metric{display:flex;gap:6px;flex-wrap:wrap}
+#metric button{font-size:14px;padding:8px 12px;border-radius:20px}
+#metric [aria-pressed=true]{background:var(--ink);color:#fff}
+#directory{padding:42px 0;border-top:1px solid var(--line)}
+#directory p{max-width:none}
+#by-country{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 24px;align-items:start}
+#by-country details{border-top:1px solid var(--line);padding:12px 0}
+#by-country summary{cursor:pointer}
+#by-country strong{float:right;font:italic 20px Georgia;color:var(--rose)}
+#by-country a{display:inline-block;padding:6px 12px 4px 0;color:var(--muted);font-size:14px}

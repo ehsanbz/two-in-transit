@@ -62,7 +62,7 @@ function draw(){
   }
 }
 function frame(){
-  if(shown.length) map.fitBounds(places(shown).map(p=>coordinates[p]),{padding:[map.getSize().x<480?24:43,64],maxZoom:7,animate:false});
+  if(shown.length) map.fitBounds(places(shown).map(p=>coordinates[p]),{padding:[map.getSize().x<480?24:43,64],maxZoom:shown.length===1 && shown[0][3].length>1?9:7,animate:false});
   draw();
 }
 function showMap(rows){
@@ -71,7 +71,7 @@ function showMap(rows){
   land.setStyle(style);
   for(const chip of $('legend').children) chip.setAttribute('aria-pressed',String(chip.dataset.year===$('year').value));
   const title=rows.length===1?rows[0][2]+' · '+rows[0][1]+' '+rows[0][0]:[place,$('country').value,rows.length+' trips'].filter(Boolean).join(' · ');
-  $('selection').textContent=title+' · '+visited.size+(visited.size===1?' country':' countries')+' · '+places(rows).length+(places(rows).length===1?' stop':' stops');
+  $('selection').textContent=title+' · '+visited.size+(visited.size===1?' country':' countries')+' · '+places(rows).length+(places(rows).length===1?' destination':' destinations');
   frame();
 }
 map.on('zoomend',draw);
