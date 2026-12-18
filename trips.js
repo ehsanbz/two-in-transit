@@ -1,7 +1,6 @@
 const trips = [
 [2026,"Nov","Bremen via Hamburg",[["Hamburg","Germany"],["Bremen","Germany"]]],
 [2026,"Nov","Yucatán Peninsula",[["Cancún","Mexico"],["Holbox","Mexico"],["Valladolid","Mexico"],["Mérida","Mexico"],["Bacalar","Mexico"],["Playa del Carmen","Mexico"]]],
-[2026,"Oct","Berlin by train",[["Berlin","Germany"]]],
 [2026,"Oct","Rome",[["Rome","Italy"]]],
 [2026,"Mar","Augsburg",[["Augsburg","Germany"]]],
 [2026,"Mar","Nuremberg",[["Nuremberg","Germany"]]],
